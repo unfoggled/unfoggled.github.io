@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% assign t = page.seo_title | default: page.title %}{% assign d = page.description | default: site.description %}{% assign im = page.image | default: '/og.jpg' %}<title>{% if page.home %}{{ t }}{% else %}{{ t }} | Unfoggled{% endif %}</title>
+<meta name="description" content="{{ d | escape }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Unfoggled">
+<meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ d | escape }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+<meta property="og:image" content="{{ site.url }}{{ im }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@unfoggled">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Unfoggled" href="/feed.xml">
+<link rel="preload" href="/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#f5bf4a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"{{ site.url }}/#org","name":"Unfoggled","url":"{{ site.url }}/","logo":"{{ site.url }}/icon.png","slogan":"AI and money, made clear.","founder":{"@type":"Person","name":"Alok"},"sameAs":["https://www.youtube.com/@unfoggled","https://www.instagram.com/unfoggled/","https://www.facebook.com/unfoggled","https://x.com/unfoggled","https://www.tiktok.com/@unfoggled"]}</script>
+</head>
+<body{% if page.home %} class="home"{% endif %}>
+<a class="skip" href="#main">Skip to the article</a>
+<header class="top"><div class="in"><a class="mark" href="/"><img src="/wordmark.png" alt="Unfoggled home" width="560" height="127"></a><nav aria-label="Main"><a href="/#films">Films and articles</a><a href="/about/">About</a><a class="btn" href="https://www.youtube.com/@unfoggled?sub_confirmation=1">Subscribe</a></nav></div></header>
+<main id="main">
+{{ content }}
+</main>
+<footer><div class="in"><p class="fw">New film most weeks. Come and watch the next one.</p><ul><li><a href="https://www.youtube.com/@unfoggled?sub_confirmation=1">YouTube</a></li><li><a href="https://www.instagram.com/unfoggled/">Instagram</a></li><li><a href="https://www.tiktok.com/@unfoggled">TikTok</a></li><li><a href="https://www.facebook.com/unfoggled">Facebook</a></li><li><a href="https://x.com/unfoggled">X</a></li><li><a href="/feed.xml">RSS</a></li></ul><p class="sm">Made by Alok, with help from Claude, which is made by Anthropic. Nothing here is financial advice.</p></div></footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
