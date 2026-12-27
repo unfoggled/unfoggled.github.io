@@ -1,0 +1,16 @@
+# Rebuilds the site every morning, so an article dated today goes live today.
+name: Publish today's article
+on:
+  schedule:
+    - cron: "20 15 * * *"
+  workflow_dispatch:
+permissions:
+  pages: write
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
