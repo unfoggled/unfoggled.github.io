@@ -1,0 +1,48 @@
+---
+layout: post
+title: "What is spec-driven development? Three robots and a small house"
+seo_title: "What is spec-driven development? A plain explanation"
+description: "Spec-driven development means writing down what you want before AI builds it. What a spec looks like, the four steps, and where it can still go wrong."
+date: 2027-01-08 09:05:00 -0600
+permalink: /what-is-spec-driven-development/
+image: /sdd.jpg
+image_alt: "A man holds his head in shock because the robot built a tower instead of a small house"
+video: 8N_t3K6q1Kk
+video_title: "Spec-Driven Development Explained: 3 Robots, 3 Different Houses"
+duration: PT3M43S
+---
+<p class="lead">Spec-driven development means you write down what you want, on one page, before the AI builds anything. The page is called a spec.</p>
+<p>Here’s why anybody bothers. Ask three robots for “a small house”. One builds a tower. One builds a birdhouse. One forgets the windows. All three did exactly what you said, because three words was all you gave them.</p>
+<h2>Doesn’t the AI ask if it isn’t sure?</h2>
+<p>Mostly not. Researchers took 500 real coding jobs and left some of the details out. Unless somebody told the AI to ask, it almost never did. It filled in the gaps and carried on.</p>
+<p>You may have seen it. You type “add a login to my app” and it looks great. You never said what happens when somebody forgets their password, so it picked something. You find out what it picked when a customer gets locked out.</p>
+<h2>What goes in a spec?</h2>
+<p>Less than you’d think. For the house it was four lines: two windows, a door that opens, a red roof, one floor. For a login it might be:</p>
+<ul>
+<li>People sign in with an email address and a password.</li>
+<li>If they forget it, we email them a link that works for one hour.</li>
+<li>After five wrong tries, they wait ten minutes.</li>
+<li>They stay signed in for thirty days on their own device.</li>
+</ul>
+<p>You don’t say how to build any of it. You say what has to be true when it’s finished.</p>
+<h2>What are the four steps?</h2>
+<ol>
+<li><strong>Specify.</strong> What you want, and nothing about tools.</li>
+<li><strong>Plan.</strong> How it all fits together. Nothing’s been built yet, so changing your mind is still cheap.</li>
+<li><strong>Tasks.</strong> The plan cut into pieces small enough to check one at a time.</li>
+<li><strong>Implement.</strong> The AI builds it, piece by piece.</li>
+</ol>
+<p>GitHub gives away a free tool that works in this order. It’s called Spec Kit.</p>
+<h2>What happens when you change your mind?</h2>
+<p>This is where the page pays for itself. Say you want a third window. Without the page, you cut a hole in a wall and find out it was holding up the roof. With the page, you change “two windows” to “three windows” and build from that.</p>
+<p>Real code isn’t as tidy as my cardboard house. You still have to look at what comes back.</p>
+<h2>Can the spec be wrong?</h2>
+<p>Yes, and then you get the wrong thing three times over, perfectly built. In the film I wrote the page in a hurry and the door ended up on the roof. A page doesn’t know when it’s wrong, so somebody has to read it before the building starts.</p>
+<h2>The one line I add to everything now</h2>
+<p><strong>Ask me questions before you start.</strong> In the same study, AI that asked first did up to 74% better than AI that didn’t. That’s the best case in the paper and you won’t always get it. It’s also seven words, so I put them at the bottom of every request.</p>
+<h2 id="sources">Where the facts come from</h2>
+<ul class="src">
+<li>500 coding jobs, and up to 74% better when the AI asked. Vijayvargiya and others, “Ambig-SWE”, ICLR 2026. <a href="https://arxiv.org/abs/2502.13069">Read the paper</a></li>
+<li>Specify, plan, tasks, implement: <a href="https://github.com/github/spec-kit">GitHub’s Spec Kit</a></li>
+<li>The house and the login page are my own examples.</li>
+</ul>
