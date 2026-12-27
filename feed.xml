@@ -1,0 +1,7 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Unfoggled</title><link>{{ site.url }}/</link><description>{{ site.description | xml_escape }}</description><language>en</language><atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml"/>
+{% for p in site.posts %}<item><title>{{ p.title | xml_escape }}</title><link>{{ site.url }}{{ p.url }}</link><guid>{{ site.url }}{{ p.url }}</guid><pubDate>{{ p.date | date_to_rfc822 }}</pubDate><description>{{ p.description | xml_escape }}</description></item>
+{% endfor %}</channel></rss>

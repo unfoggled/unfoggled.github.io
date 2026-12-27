@@ -1,0 +1,10 @@
+title: Unfoggled
+tagline: AI and money, made clear.
+description: Short animated films and plain articles about how AI works, by Alok. Every number is checked at the source and linked.
+url: "https://unfoggled.github.io"
+baseurl: ""
+timezone: America/Chicago
+future: false
+show_drafts: false
+permalink: /:title/
+exclude: [README.md, gen_posts.py, preview.py]

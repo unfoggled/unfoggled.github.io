@@ -1,0 +1,2 @@
+// Clicking a film plays it here. Nothing loads from YouTube until then.
+document.addEventListener('click',function(e){var a=e.target.closest('a.play');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1&rel=0';f.title='Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;a.replaceWith(f)});

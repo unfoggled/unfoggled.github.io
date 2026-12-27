@@ -1,0 +1,18 @@
+---
+layout: default
+home: true
+title: "Unfoggled: AI and money, made clear"
+seo_title: "Unfoggled: AI and money, made clear"
+description: "Short animated films and plain articles about how AI works, by Alok. I read the research so you don’t have to, and every number is linked."
+---
+<section class="hero"><div class="in"><div class="ht">
+<h1><span class="fog">AI and money,</span> <span class="fog f2">made clear.</span></h1>
+<p>I read the research and turn it into short films you can follow without knowing any code or maths. Every number is linked, so you can check me.</p>
+{% assign v = site.posts | where_exp: "p", "p.video" | first %}<p class="cta"><a class="btn" href="https://www.youtube.com/@unfoggled?sub_confirmation=1">Subscribe on YouTube</a><a class="lnk" href="{{ v.url }}">Watch the latest film</a></p>
+</div>
+<svg class="u" viewBox="0 0 300 380" role="img" aria-label="Unfoggled’s mascot, a letter U with a robot’s face"><path d="M55 55v165a95 95 0 0 0 190 0V55" fill="none" stroke="#0b1454" stroke-width="98" stroke-linecap="round"/><g class="eyes"><rect x="25" y="96" width="60" height="86" rx="22" fill="#fff"/><rect x="215" y="96" width="60" height="86" rx="22" fill="#fff"/></g><ellipse cx="55" cy="214" rx="21" ry="15" fill="#f0705f"/><ellipse cx="245" cy="214" rx="21" ry="15" fill="#f0705f"/></svg>
+</div></section>
+<section class="in latest"><figure class="vid"><a class="play" data-id="{{ v.video }}" href="https://www.youtube.com/watch?v={{ v.video }}"><img src="{{ v.image }}" alt="{{ v.image_alt }}" width="1280" height="720"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch the film</span></a></figure><div><h2><a href="{{ v.url }}">{{ v.title }}</a></h2><p>{{ v.description }}</p><p><a class="lnk" href="{{ v.url }}">Read the story</a></p></div></section>
+<section class="in list" id="films"><h2>Films and articles</h2><div class="rows">{% for p in site.posts %}{% if p.url != v.url %}{% include row.html p=p %}{% endif %}{% endfor %}</div></section>
+<section class="how"><div class="in"><h2>How I check things</h2><div class="cols"><p>I go to the original paper or report before I record anything, and I link it. If I only found it in a news story, I say so.</p><p>When something’s disputed, I tell you who disagrees. When a figure is a best case, I say that too.</p><p>Claude helps me research, write and animate. It’s made by Anthropic, so when a story is about them, you’ll hear me say it.</p></div></div></section>
+<section class="in who"><h2>Who’s behind it</h2><p>I’m Alok, and I’ve been in big tech for decades. I make these for people who are curious about AI and haven’t got time to read the papers. Right now it’s animated films about AI. Films about money are coming, and so are some with my own face in them. <a href="/about/">More about Unfoggled</a></p></section>
