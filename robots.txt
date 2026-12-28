@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://unfoggled.github.io/sitemap.xml
+Sitemap: https://unfoggled.com/sitemap.xml

@@ -1,6 +1,6 @@
 # Unfoggled
 
-The website for [Unfoggled](https://www.youtube.com/@unfoggled). AI and money, made clear. Live at https://unfoggled.github.io
+The website for [Unfoggled](https://www.youtube.com/@unfoggled). AI and money, made clear. Live at https://unfoggled.com
 
 ## Add an article
 1. Copy the newest file in `_posts` and name it `YYYY-MM-DD-short-name.html`.
