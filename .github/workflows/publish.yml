@@ -17,5 +17,5 @@ jobs:
       # Tell Bing, DuckDuckGo and others about the pages (IndexNow: free, no account; the key is public by design).
       - run: |
           sleep 150
-          curl -s https://unfoggled.github.io/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -s '{host:"unfoggled.github.io",key:"94fd8f0854e6981ec182a429803c08e2",urlList:.}' > urls.json
+          curl -s https://unfoggled.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -s '{host:"unfoggled.com",key:"94fd8f0854e6981ec182a429803c08e2",urlList:.}' > urls.json
           curl -s -o /dev/null -w 'IndexNow answered %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' -d @urls.json https://api.indexnow.org/indexnow
