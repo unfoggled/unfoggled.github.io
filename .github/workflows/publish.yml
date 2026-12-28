@@ -1,8 +1,10 @@
-# Rebuilds the site every morning, so an article dated today goes live today.
+# Rebuilds the site three times a day (about 9:20 am, 12:12 pm and 6:12 pm Central), so an article goes live soon after its date and time.
 name: Publish today's article
 on:
   schedule:
     - cron: "20 15 * * *"
+    - cron: "12 18 * * *"
+    - cron: "12 0 * * *"
   workflow_dispatch:
 permissions:
   pages: write
