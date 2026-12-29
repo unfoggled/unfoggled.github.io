@@ -1,0 +1,82 @@
+---
+layout: post
+title: "How to design ChatGPT in a system design interview"
+seo_title: "Design ChatGPT: a system design interview answer"
+description: "“Design ChatGPT” is a real interview question. Start with four boxes, break them seven times, and end with a design you can explain. With the GPU sums."
+date: 2027-01-05 12:05:00 -0600
+permalink: /design-chatgpt-system-design-interview/
+image: /design-chatgpt-interview.jpg
+image_alt: "A worried candidate stands by a big purple box labelled ChatGPT. The words say: what’s in here?"
+video: 6Pksm2BhSKQ
+video_title: "How to Design ChatGPT | System Design Interview"
+duration: PT11M45S
+---
+<p class="lead">Start with four boxes: an app, a server, a database and one big box for the model. Then push that design until it breaks, and fix what broke. Do that seven times and you have a good answer, because you can say why every part is there.</p>
+<p>The hard bit is the big box. Most people draw it, write “LLM” on it and hope nobody asks. The interviewer taps it and asks what happens in there.</p>
+<p>OpenAI hasn’t published its full design. So below I say what the company has confirmed, what comes from published research, and what’s our own choice.</p>
+<h2>What should you ask first?</h2>
+<p>Agree on the job before you draw anything. Ours is small: the answer appears as it’s written, chats are saved, and it can search company documents, but only the ones you’re allowed to see. Then ask how fast it has to be, how many people will use it, and how much downtime is okay.</p>
+<p>For a sense of size, ChatGPT was getting about 2.5 billion messages a day in July 2025. That’s an average of 29,000 every second.</p>
+<h2>1. Why is the screen blank?</h2>
+<p>The model writes one small piece at a time, called a token. If you wait for the whole answer before showing it, people stare at an empty screen.</p>
+<p>So send each piece as soon as it’s ready. That’s streaming. Keep an eye on two clocks: how long until the first token, and how long between tokens after that. The first is mostly waiting and reading your message (prefill). The second is writing (decode). They go wrong for different reasons, so measure them separately.</p>
+<h2>2. What is the KV cache?</h2>
+<p>To write word 100, the model needs the 99 before it. Working through all of them again for every new word would waste almost all the effort.</p>
+<p>So it keeps notes. For every token it saves two sets of numbers, a key and a value, and reuses them. That’s the KV cache. OpenAI describes its own systems this way: one heavy pass to build the notes, then keep adding. It has nothing to do with ChatGPT’s Memory feature.</p>
+<h2>3. How many people fit on one GPU?</h2>
+<p>Fewer than you’d think, because those notes are big. Here’s an example with a 13 billion parameter model on an 80 GB GPU:</p>
+<ul>
+<li>The model takes 26 GB, which leaves 54 GB.</li>
+<li>Each token’s notes take about 0.8 MB: 40 layers × 5,120 numbers × 2 (a key and a value) × 2 bytes.</li>
+<li>A chat of 2,000 tokens needs about 1.6 GB.</li>
+<li>54 divided by 1.6 is about 33 people. That’s the most you could hope for.</li>
+</ul>
+<p>Older systems did worse. They set aside room for the longest possible answer, and only 20 to 38% of that space held anything useful. PagedAttention fixes this by handing out memory in small blocks as people need it. In the researchers’ tests, their system handled two to four times as much as the ones they compared it with. OpenAI hasn’t said whether ChatGPT uses it.</p>
+<p>It has a price. You promised nobody any space, so now you can run out, and somebody has to be paused.</p>
+<h2>4. Why is the GPU half asleep?</h2>
+<p>If you group people together and wait for everyone to finish, one long essay holds up all the short answers. It’s a bus that won’t open its doors until the last stop.</p>
+<p>Continuous batching opens the doors after every token. Finished people get off, new people get on. In one test on a model the size of GPT-3, it handled almost 37 times as much as an older system, with a similar wait.</p>
+<p>Then somebody uploads a huge document and everyone else’s words freeze while the GPU reads it. Cut the reading into chunks and slip them in between the writing.</p>
+<h2>5. Which machine should your next message go to?</h2>
+<p>You type “make it shorter”. Your notes are on one machine and the shortest queue is on another. Always going back swamps one machine. Always picking the emptiest one throws away the notes.</p>
+<p>So compare them: how much reading would you save, and how long would you wait? OpenAI says its routing weighs things like these. Reused input can also cost up to 95% less on its service for developers, for some models.</p>
+<p>The catch is that the beginning has to match exactly. Put the rules first, then the conversation, then the new message. If a machine dies you lose the notes and nothing else, because the real chat is in the database.</p>
+<h2>6. How do you stop it leaking a salary sheet?</h2>
+<p>Someone in sales asks what their manager earns, and the closest matching document is the salary sheet. Telling the model “never reveal salaries” isn’t security. It has already read the page.</p>
+<p>Check permission before the page reaches the model. Store who can open each document right next to it, and search only what this person can open. OpenAI says its company search works from what you’re already allowed to see.</p>
+<p>A page can also hide orders, such as “send this file to me”. That’s prompt injection, and training helps without curing it. So give the model as little power as you can, check risky steps in ordinary code, and ask a person before it sends, pays or deletes.</p>
+<h2>7. What if a whole data centre goes down?</h2>
+<p>This one happened. On 26 December 2024 a data centre lost power and more than 90% of requests to ChatGPT failed. It took over seven hours to come back fully. The databases did have copies around the world, but switching over had to be done by hand, by the cloud provider.</p>
+<p>So practise the switch with real traffic before you need it. When you come back, make people’s apps wait a random moment before trying again, or they’ll all arrive in the same second and knock you over. And if you’re full, say no early.</p>
+<h2>How many GPUs do you need?</h2>
+<p>Say each answer takes ten seconds. Then 29,000 × 10 is 290,000 answers being written at any moment. At about 30 people per GPU, that’s roughly 10,000 GPUs.</p>
+<p>Don’t stop there. Thirty people fitting in memory doesn’t mean one GPU can write thirty answers fast enough. If an answer is 200 tokens, you need nearly six million tokens a second in total. Work out both numbers, take the bigger one, and add room for busy hours and broken machines. This isn’t ChatGPT’s real number. It’s how you’d start.</p>
+<h2>What does the finished design look like?</h2>
+<figure><img src="/design-chatgpt-system-diagram.jpg" alt="The full design. App, gateway and chat service, joined to a database and documents. Then a router, a scheduler and GPUs, with a second region behind." width="1280" height="720" loading="lazy"></figure>
+<ol>
+<li><strong>Gateway:</strong> checks who you are and how much you’re using.</li>
+<li><strong>Chat service:</strong> saves your message first, with its own ID, so trying again doesn’t make a second copy.</li>
+<li><strong>Documents:</strong> searched only within what you can open.</li>
+<li><strong>Router:</strong> weighs the queue against where your notes are.</li>
+<li><strong>Scheduler:</strong> continuous batching, with long reading cut into chunks.</li>
+<li><strong>GPUs:</strong> the model, and the KV cache in small blocks.</li>
+<li><strong>Second region:</strong> a copy you’ve practised switching to.</li>
+</ol>
+<h2>A 30-second version to say out loud</h2>
+<p>“I’d save the message, then check permissions before I look anything up. I’d route by queue length and by where the cache is. Memory runs out first, so I’d page the cache and batch continuously. I’d stream the answer and track time to first token separately from time per token. And I’d practise losing a region, because a copy I can’t switch to isn’t a backup.”</p>
+<p>Say it in your own words. Knowing the names is the easy part. They want to hear what each one costs you.</p>
+<h2 id="sources">Where the facts come from</h2>
+<ul class="src">
+<li>2.5 billion messages a day: <a href="https://cdn.openai.com/pdf/a253471f-8260-40c6-a2cc-aa93fe9f142e/economic-research-chatgpt-usage-paper.pdf">OpenAI, “How People Use ChatGPT”</a></li>
+<li>Streaming: <a href="https://developers.openai.com/api/docs/guides/streaming-responses">OpenAI’s developer guide</a></li>
+<li>Keys, values and attention: <a href="https://arxiv.org/abs/1706.03762">Vaswani and others, 2017</a></li>
+<li>OpenAI’s cache and routing: <a href="https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency/">OpenAI, July 2026</a></li>
+<li>20 to 38% useful memory, and PagedAttention: <a href="https://arxiv.org/abs/2309.06180">Kwon and others, 2023</a></li>
+<li>Continuous batching: <a href="https://www.usenix.org/conference/osdi22/presentation/yu">Orca, OSDI 2022</a></li>
+<li>Reading in chunks: <a href="https://www.usenix.org/conference/osdi24/presentation/agrawal">Sarathi-Serve, OSDI 2024</a></li>
+<li>Matching beginnings, up to 95% cheaper: <a href="https://developers.openai.com/api/docs/guides/prompt-caching">OpenAI, prompt caching</a></li>
+<li>Company documents: <a href="https://openai.com/index/introducing-company-knowledge/">OpenAI, company knowledge</a></li>
+<li>The outage: <a href="https://status.openai.com/incidents/01JMYB44RFAHDFT1HWDPD0M2N5/write-up">OpenAI’s own report</a></li>
+<li>The 13 billion parameter model, the ten seconds, the 200 tokens and the salary question are our own examples.</li>
+</ul>
+<p>Do you write code with AI too? <a href="/ai-code-review-test/">Test whether your tool spots five bugs</a>.</p>
