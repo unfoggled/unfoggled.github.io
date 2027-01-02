@@ -1,0 +1,60 @@
+---
+layout: post
+title: "One line of code took websites offline for 27 minutes"
+seo_title: "The 2019 Cloudflare outage and the regex that caused it"
+description: "A security rule that wasn’t allowed to block anyone still used up Cloudflare’s computers. What the line of code did, why it spread in seconds, and how to test yours."
+date: 2027-01-03 12:05:00 -0600
+permalink: /cloudflare-outage-2019-regex/
+image: /cloudflare-outage-backtracking-tree.jpg
+image_alt: "A tree of paths that splits in two again and again, with one path marked in red"
+---
+<p class="lead">On 2 July 2019, websites all over the world showed “502 Bad Gateway” for 27 minutes. The cause was one search pattern in a security rule at Cloudflare. The rule was only being tested. It couldn’t block a single visitor.</p>
+<p>So how does a rule that does nothing take down a network? By taking too long to do it.</p>
+<h2>What happened, minute by minute</h2>
+<p>All times are UTC, from Cloudflare’s own report.</p>
+<ul>
+<li><strong>13:42</strong> An engineer’s small change goes out. It’s meant to spot people trying to sneak code into a web page.</li>
+<li><strong>About 13:45</strong> The first alarm goes off. Cloudflare’s processors are close to 100% busy everywhere.</li>
+<li><strong>14:00</strong> The team knows it’s their own firewall, not an attack.</li>
+<li><strong>14:07</strong> They switch that firewall off for the whole world.</li>
+<li><strong>14:09</strong> Traffic is back to normal.</li>
+<li><strong>14:52</strong> The firewall goes back on, with the bad rule fixed.</li>
+</ul>
+<h2>What was wrong with the line?</h2>
+<p>The rule used a regular expression, or regex. That’s a way of describing a pattern you want to find in text. The part that did the damage comes down to this:</p>
+<pre><code>.*.*=.*</code></pre>
+<p>In English: take as many characters as you like, then take as many as you like again, then find an equals sign.</p>
+<p>Give it three letters and no equals sign. The first part grabs all three. No match. So it hands one back, and the second part takes that. Still no match. It hands back another, and tries every way of sharing three letters between the two parts. You can see at a glance that there’s no equals sign. The computer keeps trying.</p>
+<p>That’s called <strong>backtracking</strong>. Cloudflare counted it: with twenty letters and no equals sign, this little pattern takes 4,067 steps.</p>
+<h2>Why does it get so much worse with longer text?</h2>
+<p>Because doubling the text does much more than double the work. I timed the same pattern in Python on a row of x’s with no equals sign in it, next to a version that can’t backtrack this way:</p>
+<table>
+<thead><tr><th>Letters</th><th><code>.*.*=.*</code></th><th><code>[^=]*=.*</code></th></tr></thead>
+<tbody>
+<tr><td>2,000</td><td>1.7 ms</td><td>under 0.01 ms</td></tr>
+<tr><td>4,000</td><td>6.2 ms</td><td>under 0.01 ms</td></tr>
+<tr><td>8,000</td><td>22.7 ms</td><td>under 0.01 ms</td></tr>
+</tbody>
+</table>
+<p>Twice the text, nearly four times the wait. Your numbers will be different, but the shape won’t be. And Cloudflare’s real pattern was more complicated than this one, running on traffic from all over the world.</p>
+<h2>If it was only a test, why did it break anything?</h2>
+<p>The rule was in “simulate” mode. That means it checks real traffic and writes down what it would have blocked. It still has to do the checking, and the checking was the problem.</p>
+<p>It also went everywhere at once. Cloudflare normally tries new software on a few machines first. Firewall rules skipped that on purpose, so the company could react quickly to a new attack. That same speed sent the mistake round the world in seconds.</p>
+<h2>The detail I can’t get over</h2>
+<p>There used to be a safeguard that stopped a rule from using too much processing power. It had been removed by mistake a few weeks earlier, during work to make the firewall use <em>less</em> processing power.</p>
+<p>Cloudflare lists eleven things that went wrong. The regex is only the first. Their tests didn’t measure processor use. Undoing the change took too long. And some of their own staff couldn’t get into the tools they needed, because those tools ran through the network that was down.</p>
+<h2>How do I check my own regex?</h2>
+<ol>
+<li><strong>Test the near miss.</strong> Most people test text that matches. Use a long string that <em>almost</em> matches and fails at the very end.</li>
+<li><strong>Double the length and time it again.</strong> If the time doubles, fine. If it jumps by four times or more, fix it.</li>
+<li><strong>Look for two greedy parts side by side,</strong> like <code>.*.*</code> or <code>(a+)+</code>. Say what you mean instead: <code>[^=]*</code> is “anything except an equals sign”.</li>
+<li><strong>Set a time limit,</strong> or use an engine that promises not to blow up, such as RE2 or the one in Rust. Cloudflare planned to move to one of those two.</li>
+<li><strong>Do it somewhere safe.</strong> Not on your live site.</li>
+</ol>
+<p>This matters more now that AI writes so many of these patterns for us. AI had nothing to do with this outage. But if a tool hands you a regex, run the near-miss test before you trust it. I made <a href="/ai-code-review-test/">five code traps for AI coding tools</a> if you want to see how yours does.</p>
+<h2 id="sources">Where the facts come from</h2>
+<ul class="src">
+<li>The times, the pattern, the step counts and the list of causes: <a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/">Cloudflare’s report on the outage of 2 July 2019</a></li>
+<li>The timing table is my own test, in Python 3.13. The three-letter example is simplified.</li>
+</ul>
+<p>Next: <a href="/questions-to-ask-ai-before-you-send/">three questions to ask AI before you hit send</a>.</p>

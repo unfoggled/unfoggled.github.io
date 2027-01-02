@@ -1,0 +1,55 @@
+---
+layout: post
+title: "5 free GitHub tools a small business can actually use"
+seo_title: "5 free GitHub tools for a small business"
+description: "Turn recordings into text, search old paperwork, read long PDFs, count what matters and watch a web page. What each tool does, and the catch with each one."
+date: 2027-01-11 18:05:00 -0600
+permalink: /free-github-tools-for-small-business/
+image: /two-headphones-return-rate.jpg
+image_alt: "Two pairs of headphones. Model A, 20 returns out of 1,000, is 2%. Model B, 5 out of 25, is 20%"
+---
+<p class="lead">One pair of headphones came back twenty times. Another came back five times. Which one would you stop selling? These five free tools get you to the answer, and they’ll do the same job for most small shops.</p>
+<p>The shop is made up. The tools are real. All five cost nothing to run yourself, but you’ll need a computer and somebody who doesn’t mind following instructions.</p>
+<h2>1. Whisper turns a recording into text</h2>
+<p>A customer leaves a forty-minute voice message. Somewhere in it she says why she’s sending the headphones back. Whisper, from OpenAI, writes the whole thing out on your own computer, so you can search for the word “left” and find it: the left ear cuts out.</p>
+<pre><code>whisper call.mp3 --model turbo</code></pre>
+<p><strong>The catch:</strong> you install it from the command line, and it needs another free tool called ffmpeg. It can mishear names and numbers, so listen to the bit that matters. <a href="https://github.com/openai/whisper">Whisper on GitHub</a> (MIT licence).</p>
+<h2>2. Paperless-ngx finds the right piece of paper</h2>
+<p>Which batch did she buy? It’s on a delivery note, in a box. Scan the box into Paperless-ngx and it reads the print, so you can search inside your scans. Look for the supplier’s name, open the note, and there it is: batch 17.</p>
+<p><strong>The catch:</strong> its own makers warn that files are stored without encryption, and say never to run it on a machine you don’t trust. Keep it at home or in the office, not on a cheap server open to the internet. <a href="https://github.com/paperless-ngx/paperless-ngx">Paperless-ngx on GitHub</a> (GPL v3).</p>
+<h2>3. MarkItDown makes a long PDF searchable</h2>
+<p>The supplier sends thirty pages about returning faulty stock. MarkItDown, from Microsoft, turns PDFs, Word files, slides and spreadsheets into plain text. Search for “return window” and check the date against the original.</p>
+<pre><code>markitdown terms.pdf -o terms.md</code></pre>
+<p><strong>The catch:</strong> it’s made for feeding documents to other software, so the result isn’t pretty. And if the PDF is only a photo of a page, the basic version won’t read it. Use Paperless for those. <a href="https://github.com/microsoft/markitdown">MarkItDown on GitHub</a> (MIT licence).</p>
+<h2>4. Metabase answers “out of how many?”</h2>
+<p>Back to those twenty returns against five. Here’s what I left out. The shop sold 1,000 pairs of the first model and only 25 of the second.</p>
+<table>
+<thead><tr><th></th><th>Returned</th><th>Sold</th><th>Return rate</th></tr></thead>
+<tbody>
+<tr><td>Model A</td><td>20</td><td>1,000</td><td>2%</td></tr>
+<tr><td>Model B</td><td>5</td><td>25</td><td><strong>20%</strong></td></tr>
+</tbody>
+</table>
+<p>So the one with five returns is the problem. It comes back ten times as often. Metabase connects to your sales data and does this sum for every product, without you writing any code.</p>
+<p><strong>The catch:</strong> it needs your sales in a database. If they live in a spreadsheet, just divide one column by the other and skip this tool. The free version is open source under the AGPL, and there are paid versions too. <a href="https://github.com/metabase/metabase">Metabase on GitHub</a>.</p>
+<h2>5. changedetection.io watches a page for you</h2>
+<p>The supplier says replacements are out of stock. You could keep refreshing the page. Or you give changedetection.io the link, pick out the stock message, and it tells you by email, Slack or Telegram when that part changes.</p>
+<p><strong>The catch:</strong> it only works while the computer it’s on is running. They sell a hosted version if you don’t want that job. Check the site’s rules before you watch it, and look at the page yourself before you order. <a href="https://github.com/dgtlmoon/changedetection.io">changedetection.io on GitHub</a> (Apache 2.0).</p>
+<h2>So do you stop selling Model B?</h2>
+<p>I’d check batch 17 first. If all five came from one bad batch, there’s no reason to pull the rest. And twenty-five sales isn’t many, so one or two returns either way would move that 20% a lot.</p>
+<h2>How do I know if a GitHub project is any good?</h2>
+<p>Don’t go by the stars. A star is closer to a bookmark than a review. Look at these instead:</p>
+<ul>
+<li><strong>When it was last updated.</strong> Nothing for two years is a bad sign.</li>
+<li><strong>The README.</strong> If you can’t follow the install steps, you won’t enjoy fixing it later.</li>
+<li><strong>The licence.</strong> It tells you whether you can use it in a business, and on what terms.</li>
+<li><strong>What it can see.</strong> Anything that handles customer data belongs on a machine you control.</li>
+</ul>
+<p>And next time somebody shows you twenty returns, ask them one thing. Out of how many?</p>
+<h2 id="sources">Where the facts come from</h2>
+<ul class="src">
+<li>What each tool does, how it’s installed and its licence: the five GitHub pages linked above, read on 1 January 2027</li>
+<li>What a star means: <a href="https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars">GitHub’s own help page</a></li>
+<li>The shop, the customer, the batch and the sales figures are my own example. None of these projects paid me or knows about this page.</li>
+</ul>
+<p>Next: <a href="/find-duplicate-invoices-google-sheets/">how to find duplicate invoices in Google Sheets</a>.</p>

@@ -1,0 +1,62 @@
+---
+layout: post
+title: "How to find duplicate invoices in Google Sheets"
+seo_title: "How to find duplicate invoices in Google Sheets"
+description: "One free formula that flags a bill before you pay it twice. Copy it, colour the repeats, and see the four kinds of duplicate it will miss."
+date: 2027-01-07 18:05:00 -0600
+permalink: /find-duplicate-invoices-google-sheets/
+image: /duplicate-invoices-google-sheets.jpg
+image_alt: "A small spreadsheet of three invoices for £800. The third row, a repeat from the plumber, is marked in red"
+---
+<p class="lead">Put the supplier in column A, the invoice number in B and the amount in C. Then paste this into D2 and drag it down. Anything that shows 2 or more has been entered before.</p>
+<pre><code>=COUNTIFS(A$2:A2,A2,B$2:B2,B2)</code></pre>
+<p>It’s free, it takes about five minutes, and you don’t need AI for it.</p>
+<h2>How does the formula work?</h2>
+<p>A plumber emails you a bill for £800, invoice 42. On Friday he sends a photo of the same bill, just in case. Now there are two files, and somebody could enter both.</p>
+<table>
+<thead><tr><th>Supplier</th><th>Number</th><th>Amount</th><th>Count</th></tr></thead>
+<tbody>
+<tr><td>Plumber</td><td>42</td><td>£800</td><td>1</td></tr>
+<tr><td>Electrician</td><td>42</td><td>£800</td><td>1</td></tr>
+<tr><td>Plumber</td><td>42</td><td>£800</td><td><strong>2</strong></td></tr>
+</tbody>
+</table>
+<p>The formula asks: counting from the top down to this row, how many times have this supplier and this number appeared together? The dollar signs hold the first row still, so the range grows as you copy the formula down.</p>
+<p>Look at the electrician. Same number, same amount, and it’s a perfectly good bill. That’s why you check the supplier <em>and</em> the number. Checking the number alone would have stopped the wrong one.</p>
+<h2>How do I make the repeats turn red?</h2>
+<ol>
+<li>Select your rows, from A2 across to column D.</li>
+<li>Open <strong>Format</strong>, then <strong>Conditional formatting</strong>.</li>
+<li>Under “Format cells if”, choose <strong>Custom formula is</strong>.</li>
+<li>Type <code>=$D2&gt;1</code>, pick a colour, and press Done.</li>
+</ol>
+<h2>Which duplicates will it miss?</h2>
+<p>Capital letters don’t matter to COUNTIFS, so “ACME” and “Acme” count as the same. These do matter:</p>
+<ul>
+<li><strong>A stray space.</strong> “Acme ” with a space at the end is a different supplier as far as the sheet’s concerned.</li>
+<li><strong>The number typed two ways.</strong> “42” and “INV-42” won’t match.</li>
+<li><strong>One supplier, two names.</strong> “Acme Ltd” and “Acme Paper”. No formula here will know.</li>
+<li><strong>A photo nobody can read.</strong> If the number’s a guess, don’t enter the guess. Send it to a person.</li>
+</ul>
+<h2>A tougher version for messy data</h2>
+<p>Clean things up first in two helper columns. In E2, tidy the supplier:</p>
+<pre><code>=TRIM(A2)</code></pre>
+<p>In F2, keep only the digits of the invoice number:</p>
+<pre><code>=REGEXREPLACE(TO_TEXT(B2),"[^0-9]","")</code></pre>
+<p>And in G2, count the tidy versions:</p>
+<pre><code>=IF(F2="","Check by hand",COUNTIFS(E$2:E2,E2,F$2:F2,F2))</code></pre>
+<p>This one is fussier. If a supplier uses both A-12 and B-12, it’ll flag them, because only the 12 is left. That’s fine. You’re asking a person to look, not deleting anything.</p>
+<p>You can also count the same supplier with the same amount:</p>
+<pre><code>=COUNTIFS(A$2:A2,A2,C$2:C2,C2)</code></pre>
+<p>Expect false alarms from rent and anything else that costs the same every month.</p>
+<h2>Should I delete the duplicates?</h2>
+<p>No. Flag them and ask. Two bills for the same amount can both be real, and a bill you delete by mistake is an angry phone call later. Keep the row, add a note saying who checked it, and pay once.</p>
+<h2>When is a sheet not enough?</h2>
+<p>If you get a few dozen bills a month, this will do. If invoices arrive all day from different people, look at your accounting software first, as many have a duplicate warning you can switch on. And if you hire somebody to automate it, ask them one thing: how will you spot a duplicate? If they don’t mention the supplier, keep looking.</p>
+<h2 id="sources">Where the facts come from</h2>
+<ul class="src">
+<li>How COUNTIFS works: <a href="https://support.google.com/docs/answer/3256550">Google Docs Editors Help</a>. That it ignores capital letters: <a href="https://support.google.com/docs/answer/3093480?hl=en-GB">the COUNTIF page</a></li>
+<li>The plumber, the electrician and their bills are my own example.</li>
+<li>This isn’t accounting advice. Try it on a copy of your sheet first.</li>
+</ul>
+<p>Next: <a href="/questions-to-ask-ai-before-you-send/">three questions to ask AI before you hit send</a>.</p>
